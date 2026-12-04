@@ -1,14 +1,14 @@
-### Hey, I'm Somina 👋
+### hey, i'm somina 👋
 
-Heavy equipment tech apprentice by day, homelab and infrastructure tinkerer by night.
-I run a self-hosted lab: virtualization, firewalling, monitoring, and automation, all built and broken by hand.
+heavy equipment tech apprentice by day, homelab goblin by night.
+yes, there is a cluster in my bedroom. no, i will not be taking questions 🙏
 
-**What I run**
+**what i run (and occasionally break)**
 
-- **Proxmox VE** for VMs, **OPNsense** for routing and firewall
-- **Grafana · Prometheus · Loki · Uptime Kuma** for metrics, logs and uptime
-- **Caddy** as the reverse proxy, **Headscale** for the mesh VPN
-- **k3s** for Kubernetes and **n8n** for automation glue
+- **proxmox** for the vms, **opnsense** so the internet stays outside where it belongs
+- **grafana · prometheus · loki · uptime kuma** so i find out it's down before anyone else does 💀
+- **caddy** in front of everything, **headscale** because paying for a vpn is for people with money
+- **k3s** for when docker wasn't enough suffering, **n8n** to automate the rest
 
 ![Proxmox](https://img.shields.io/badge/Proxmox-E57000?style=flat-square&logo=proxmox&logoColor=white)
 ![OPNsense](https://img.shields.io/badge/OPNsense-D94F00?style=flat-square&logo=opnsense&logoColor=white)
@@ -29,3 +29,5 @@ I run a self-hosted lab: virtualization, firewalling, monitoring, and automation
 </p>
 
 🌐 [somina.dev](https://somina.dev) · ✉️ [contact@somina.dev](mailto:contact@somina.dev)
+
+<sub>do what you can, with what you got, where you are</sub>
