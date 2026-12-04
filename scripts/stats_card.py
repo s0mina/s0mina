@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Render assets/stats.svg from public GitHub data (no third-party service).
+"""Render assets/stats-{light,dark}.svg from public GitHub data (no third-party service).
+
+Two fixed-colour files, picked by a <picture> element in the README, because
+GitHub matches <picture> to the viewer's GitHub theme, while a media query
+inside an SVG <img> only sees the OS theme.
 
 Reads only public repos (privacy: PUBLIC) so private repo names or
 languages can never end up on the card, whatever token runs it.
@@ -12,7 +16,11 @@ import urllib.request
 from html import escape
 
 LOGIN = "s0mina"
-OUT = pathlib.Path(__file__).resolve().parent.parent / "assets" / "stats.svg"
+ASSETS = pathlib.Path(__file__).resolve().parent.parent / "assets"
+THEMES = {
+    "light": {"main": "#1f2328", "muted": "#59636e"},
+    "dark": {"main": "#f0f6fc", "muted": "#9198a1"},
+}
 
 QUERY = """
 query($login: String!) {
@@ -48,7 +56,7 @@ def fetch():
     return body["data"]["user"]
 
 
-def render(user):
+def render(user, main, muted):
     cc = user["contributionsCollection"]
     rows = [
         ("contributions (last year)", cc["contributionCalendar"]["totalContributions"]),
@@ -68,15 +76,11 @@ def render(user):
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub stats for {LOGIN}">
 <style>
-  text {{ font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }}
+  text {{ font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: {main}; }}
   .t {{ font-size: 16px; font-weight: 600; }}
-  .s {{ font-size: 11px; fill: #59636e; }}
-  .l {{ font-size: 13px; fill: #59636e; }}
+  .s {{ font-size: 11px; fill: {muted}; }}
+  .l {{ font-size: 13px; fill: {muted}; }}
   .v {{ font-size: 13px; font-weight: 600; }}
-  @media (prefers-color-scheme: dark) {{
-    text {{ fill: #f0f6fc; }}
-    .s, .l {{ fill: #9198a1; }}
-  }}
 </style>
 <text class="t" x="24" y="28">somina's github stats</text>
 <text class="s" x="24" y="44">updated daily by a bot (not me)</text>
@@ -86,6 +90,9 @@ def render(user):
 
 
 if __name__ == "__main__":
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(render(fetch()))
-    print(f"wrote {OUT.relative_to(OUT.parent.parent)}")
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    user = fetch()
+    for name, colours in THEMES.items():
+        out = ASSETS / f"stats-{name}.svg"
+        out.write_text(render(user, **colours))
+        print(f"wrote assets/{out.name}")
