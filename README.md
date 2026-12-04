@@ -23,10 +23,7 @@ yes, there is a cluster in my bedroom. no, i will not be taking questions 🙏
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 
-<p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=s0mina&show_icons=true&count_private=true&hide_border=true&theme=transparent" alt="GitHub stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=s0mina&layout=compact&hide_border=true&theme=transparent" alt="Top languages" />
-</p>
+<img src="./assets/stats.svg" alt="GitHub stats" />
 
 🌐 [somina.dev](https://somina.dev) · ✉️ [contact@somina.dev](mailto:contact@somina.dev)
 
